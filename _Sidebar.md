@@ -4,6 +4,7 @@
 - [Entity Models](Entity-Models)
    - [Usage](Entity-Models#usage)
    - [Specification](Entity-Models#specification)
+   - [Tips](Entity-Models#Tips)
 - [REST APIs](REST-APIs)
    - [Resolution API](REST-APIs#resolution-api)
    - [Models API](REST-APIs#models-api)
