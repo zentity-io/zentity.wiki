@@ -10,14 +10,14 @@ documents using the [Index API](https://www.elastic.co/guide/en/elasticsearch/gu
 
 # Step 2. Define an entity model.
 
-***[Entity models](#entity-models)*** are the most important constructs you need to learn about. zentity uses entity
+***[Entity models](Entity-Models)*** are the most important constructs you need to learn about. zentity uses entity
 models to construct queries, match attributes across disparate indices, and resolve entities.
 
 An *entity model* defines the logic for resolving an *entity type* such as a person or organization. It defines the
-attributes of the entity ([`"attributes"`](#entity-models.attributes)), the logic to match each attribute
-([`"matchers"`](#entity-models.attributes.matcher)), the logic to resolve documents to an entity based on the
-matching attributes ([`"resolvers"`](#entity-models.resolvers)), and the associations between attribute matchers and
-index fields ([`"indices"`](#entity-models.indices)). This is the step that demands the most thinking. You need to
+attributes of the entity ([`"attributes"`](Entity-Models#attributes)), the logic to match each attribute
+([`"matchers"`](Entity-Models#attributes.matcher)), the logic to resolve documents to an entity based on the
+matching attributes ([`"resolvers"`](Entity-Models#resolvers)), and the associations between attribute matchers and
+index fields ([`"indices"`](Entity-Models#indices)). This is the step that demands the most thinking. You need to
 think about what attributes constitute an entity type, what logic goes into matching each attribute, what "attribute
 matchers" map to what indexed fields, and what combinations of matched attributes lead to resolution.
 
@@ -39,7 +39,7 @@ So there's no risk in updating or experimenting with an entity model.
 
 So you have some data and an entity model. Now you can resolve entities!
 
-Once you have an [entity model](#entity-models), you can use the ***[Resolution API](#resolution-api)*** to run an
+Once you have an [entity model](Entity-Models), you can use the ***[Resolution API](REST-APIs#resolution-api)*** to run an
 entity resolution job using some input.
 
 **Example**
