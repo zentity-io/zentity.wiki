@@ -12,7 +12,8 @@ resolution. It aims to be:
 - **Logical** - Logic is easier to read, troubleshoot, and optimize than statistics.
 - **100% Elasticsearch** - Elasticsearch is a great foundation for entity resolution.
 
-# Getting Started
+
+## Getting Started
 
 - [Installation](Installation)
 - [Basic Usage](Basic-Usage)
