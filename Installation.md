@@ -27,3 +27,8 @@ Download: [https://www.elastic.co/downloads/elasticsearch](https://www.elastic.c
   }
 }
 ```
+
+
+## Next
+
+[Basic Usage](Basic-Usage)
