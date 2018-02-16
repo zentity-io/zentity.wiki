@@ -1,7 +1,5 @@
 ![zentity](https://github.com/zentity-io/zentity-docs/raw/master/images/zentity.png)
 
----
-
 zentity is an [Elasticsearch](https://www.elastic.co/products/elasticsearch) plugin for real-time entity
 resolution. It aims to be:
 
@@ -13,5 +11,3 @@ resolution. It aims to be:
 - **Accommodating** - Operate on data as it exists. No changing or reindexing data.
 - **Logical** - Logic is easier to read, troubleshoot, and optimize than statistics.
 - **100% Elasticsearch** - Elasticsearch is a great foundation for entity resolution.
-
----
