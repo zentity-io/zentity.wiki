@@ -1,5 +1,3 @@
-# Getting Started
-
 ## Step 1. Install Elasticsearch
 
 Download: [https://www.elastic.co/downloads/elasticsearch](https://www.elastic.co/downloads/elasticsearch)
