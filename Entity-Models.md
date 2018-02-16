@@ -1,12 +1,12 @@
 zentity relies on objects called ***entity models*** to control the execution of entity resolution jobs.
 Entity models serve three purposes:
 
-1. They define how to match each of the [`"attributes"`](#entity-models.attributes) of the entity.
-2. They define how attributes map to the fields of [`"indices"`](#entity-models.indices) in Elasticsearch.
-3. They define which combinations of [`"attributes"`](#entity-models.attributes) lead to resolution.
+1. They define how to match each of the [`"attributes"`](#attributes) of the entity.
+2. They define how attributes map to the fields of [`"indices"`](#indices) in Elasticsearch.
+3. They define which combinations of [`"attributes"`](#attributes) lead to resolution.
 
 
-# <a name="entity-models.usage">Usage</a>
+# <a name="usage">Usage</a>
 
 You must provide an entity model when making a resolution request. You can provide it in two ways:
 
@@ -21,7 +21,7 @@ There can be only one entity model for a given entity type. Once you have indexe
 setting the `entity_type` parameter in your requests.
 
 
-# <a name="entity-models.specification">Specification</a>
+# <a name="specification">Specification</a>
 
 Let's look at what's inside an entity model.
 
@@ -51,11 +51,11 @@ Let's look at what's inside an entity model.
 }
 ```
 
-An entity model has three required objects: [`"attributes"`](#entity-models.attributes),
-[`"indices"`](#entity-models.indices), [`"resolvers"`](#entity-models.resolvers).
+An entity model has three required objects: [`"attributes"`](#attributes),
+[`"indices"`](#indices), [`"resolvers"`](#resolvers).
 
 
-## <a name="entity-models.attributes">`"attributes"`</a>
+## <a name="attributes">`"attributes"`</a>
 
 Attributes are elements that can assist the resolution of entities. For example, some common attributes of a person
 include name, date of birth, and phone number. Each attribute has its own particular data qualities and purposes in the
@@ -67,15 +67,15 @@ clause of a [`"bool"` query](https://www.elastic.co/guide/en/elasticsearch/refer
 in Elasticsearch. This means that if *any* matcher of an attribute yields a match for a given value, then the attribute
 will be considered a match regardless of the results of the other matchers.
 
-<a name="entity-models.attributes.attribute"></a>
+<a name="attributes.attribute"></a>
 - **`ATTRIBUTE`** - The distinct name of an attribute. Some examples could include `"name"`, `"dob"`, `"phone"`, etc.
 The name cannot include periods. The values of the attribute are one or more `MATCHER` objects.
 
-<a name="entity-models.attributes.matcher"></a>
+<a name="attributes.matcher"></a>
 - **`MATCHER`** - The distinct name of a matcher. Each matcher represents one valid method for matching an attribute.
 The name cannot include periods. The value of the matcher is a `QUERY_TEMPLATE` object.
 
-<a name="entity-models.attributes.query-template"></a>
+<a name="attributes.query-template"></a>
 - **`QUERY_TEMPLATE`** - An object that represents the clause of a [`"bool"` query](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-bool-query.html)
 in Elasticsearch. Each query template will be stitched together in a single `"bool"` query, so it must follow the
 correct syntax for a `"bool"` query clause, except you don't need to include the top-level field `"bool"` or its
@@ -84,7 +84,7 @@ subfields such as `"must"` or `"should"`. The query template uses Mustache synta
 attribute. The `value` field will be populated with the value that will be queried for that attribute.
 
 
-## <a name="entity-models.indices">`"indices"`</a>
+## <a name="indices">`"indices"`</a>
 
 Different indices in Elasticsearch might have data that can be matched as attributes, but each index might use slightly
 different field names or data types for the same data. Therefore, zentity uses a map to translate the different field
@@ -95,17 +95,17 @@ such as a name that can be matched by its exact value or its phonetic value? Ela
 values as distinct fields, such as `"name.keyword"` and `"name.phonetic"`. This is why the entity model maps attribute
 matchers -- not just attributes -- to index fields.
 
-<a name="entity-models.indices.index"></a>
+<a name="indices.index"></a>
 - **`INDEX`** - The distinct name of an index in Elasticsearch.
 
-<a name="entity-models.indices.attribute-matcher"></a>
+<a name="indices.attribute-matcher"></a>
 - **`ATTRIBUTE.MATCHER`** - The name of an `ATTRIBUTE` and `MATCHER` concatenated by a period.
 
-<a name="entity-models.indices.field"></a>
+<a name="indices.field"></a>
 - **`FIELD`** - The distinct name of a field in the index.
 
 
-## <a name="entity-models.resolvers">`"resolvers"`</a>
+## <a name="resolvers">`"resolvers"`</a>
 
 Resolvers are combinations of attributes that lead to a resolution. For example, you might decide to resolve entities
 that share matching values for `"name"` and `"dob"` or `"name"` and `"phone"`. You can create a "resolver" for both
@@ -117,17 +117,17 @@ match for a given value, then the attribute will be considered a match regardles
 So if you have an attribute called `name` with matchers called `keyword` and `phonetic`, then any resolver that uses
 the `name` attribute is effectively saying that *either* `name.keyword` *or* `name.phonetic` are required to match.
 
-<a name="entity-models.resolvers.resolver"></a>
+<a name="resolvers.resolver"></a>
 - **`RESOLVER`** - The distinct name of the resolver. Each resolver represents one combination of attributes that lead
 to resolution. The name cannot include periods The value of the resolver is an array of strings, each of which
 represents the name of an `ATTRIBUTE`.
 
-<a name="entity-models.resolvers.attribute"></a>
+<a name="resolvers.attribute"></a>
 - **`ATTRIBUTE`** - The distinct name of an attribute. Some examples could include `"name"`, `"dob"`, `"phone"`, etc.
 The name cannot include periods.
 
 
-# <a name="entity-models.tips">Tips for designing entity models</a>
+# <a name="tips">Tips for designing entity models</a>
 
 **1. Become familiar with your data.**
 
@@ -155,7 +155,7 @@ pressure to get it right the first time.
 
 **3. Determine the matching logic for each attribute.**
 
-You need to write at least one [matcher](#entity-models.attributes.matcher) for each attribute. A matcher is simply a
+You need to write at least one [matcher](#attributes.matcher) for each attribute. A matcher is simply a
 clause of a [`"bool"` query](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-bool-query.html)
 in Elasticsearch. Some attributes might have exact matches. Some attributes such as a `name` will tolerate
 [fuzziness](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-fuzzy-query.html) or target
