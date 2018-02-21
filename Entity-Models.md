@@ -28,22 +28,22 @@ Let's look at what's inside an entity model.
 ```javascript
 {
   "attributes": {
-    ATTRIBUTE: {
-      MATCHER: QUERY_TEMPLATE,
+    "ATTRIBUTE": {
+      "MATCHER": QUERY_TEMPLATE,
       ...
     },
     ...
   },
   "indices": {
-    INDEX: {
-      ATTRIBUTE.MATCHER: FIELD,
+    "INDEX": {
+      "ATTRIBUTE.MATCHER": "FIELD",
       ...
     },
     ...
   },
   "resolvers": {
-    RESOLVER: [
-      ATTRIBUTE,
+    "RESOLVER": [
+      "ATTRIBUTE",
       ...
     ],
     ...
