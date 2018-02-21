@@ -223,22 +223,22 @@ Creates the entity model if it does not already exist.
 PUT _zentity/models/{entity_type}
 {
   "attributes": {
-    ATTRIBUTE: {
-      MATCHER: QUERY_TEMPLATE,
+    "ATTRIBUTE": {
+      "MATCHER": QUERY_TEMPLATE,
       ...
     },
     ...
   },
   "indices": {
-    INDEX: {
-      ATTRIBUTE.MATCHER: FIELD,
+    "INDEX": {
+      "ATTRIBUTE.MATCHER": "FIELD",
       ...
     },
     ...
   },
   "resolvers": {
-    RESOLVER: [
-      ATTRIBUTE,
+    "RESOLVER": [
+      "ATTRIBUTE",
       ...
     ],
     ...
