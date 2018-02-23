@@ -1,4 +1,4 @@
-![zentity](https://github.com/zentity-io/zentity-docs/raw/master/images/zentity.png)
+![zentity](https://raw.githubusercontent.com/zentity-io/zentity-docs/master/zentity.png)
 
 zentity is an [Elasticsearch](https://www.elastic.co/products/elasticsearch) plugin for real-time entity
 resolution. It aims to be:
