@@ -15,7 +15,7 @@ You can install zentity either from a remote URL or a local file.
 
 Example:
 
-`elasticsearch-plugin install https://github.com/zentity-io/zentity/releases/download/zentity-0.1.1-beta.1/zentity-0.1.1-beta.1-elasticsearch-6.2.2.zip`
+`elasticsearch-plugin install https://zentity.io/releases/zentity-0.1.1-beta.1-elasticsearch-6.2.2.zip`
 
 
 ### Install from local file
